@@ -21,7 +21,7 @@
 - speciality: String, Null
 
 ### Table: recurring_schedules
-- id: LONG, Primary Key, Auto Increment
+- id: BIGINT, Primary Key, Auto Increment
 - doctor_id: INT, Foreign Key → doctors(id)
 - day_of_Week: (TINYINT: 1 = Monday ... 7 = Sunday)
 - start_time: TIME, Not Null
@@ -29,7 +29,7 @@
 - appointment_duration_minutes: INT, Null
 
 ### Table: schedule_exceptions
-- id: LONG, Primary Key, Auto Increment
+- id: BIGINT, Primary Key, Auto Increment
 - doctor_id: INT, Foreign Key → doctors(id)
 - date: DATE, Not Null
 - start_time: TIME, Null — if NULL, it applies to the entire day)
@@ -38,7 +38,7 @@
 - reason: String, Null
 
 ### Table: appointments
-- id: LONG, Primary Key, Auto Increment
+- id: BIGINT, Primary Key, Auto Increment
 - doctor_id: INT, Foreign Key → doctors(id)
 - patient_id: INT, Foreign Key → patients(id)
 - start_date_time: DATETIME, Not Null
