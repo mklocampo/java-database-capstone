@@ -1,23 +1,44 @@
 ## MySQL Database Design
 
-### Table: patients
-- id: Long, Primary Key, Auto Increment
-- name: String, Not Null
-
-### Table: doctors
-- id: Long, Primary Key, Auto Increment
-- name: String, Not Null
-admin
-
 ### Table: administrator
-- id: Long, Primary Key, Auto Increment
+- id: INT, Primary Key, Auto Increment
 - name: String, Not Null
+- password: String, Not Null
+
+
+### Table: patients
+- id: INT, Primary Key, Auto Increment
+- name: String, Not Null
+
+  
+### Table: doctors
+- id: INT, Primary Key, Auto Increment
+- name: String, Not Null
+- speciality: String, Null
+
+### Table: recurring_schedules
+- id: LONG, Primary Key, Auto Increment
+- doctor_id: INT, Foreign Key → doctors(id)
+- day_of_Week: (TINYINT: 1 = Monday ... 7 = Sunday)
+- start_time: TIME, Not Null
+- end_time: TIME, Not Null
+- appointment_duration_minutes: INT, Null
+
+### Table: schedule_exceptions
+- id: LONG, Primary Key, Auto Increment
+- doctor_id: INT, Foreign Key → doctors(id)
+- date: DATE, Not Null
+- start_time: TIME, Null — if NULL, it applies to the entire day)
+- end_time: TIME, Null
+- is_available: BOOLEAN: false for vacations/blocks; true if the doctor opened an extra appointment slot on a day they do not normally work
+- reason: String, Null
 
 ### Table: appointments
-- id: Long, Primary Key, Auto Increment
-- doctor_id: Long, Foreign Key → doctors(id)
-- patient_id: Long, Foreign Key → patients(id)
-- appointment_time: DATETIME, Not Null
+- id: LONG, Primary Key, Auto Increment
+- doctor_id: INT, Foreign Key → doctors(id)
+- patient_id: INT, Foreign Key → patients(id)
+- start_date_time: DATETIME, Not Null
+- end_date_time: DATETIME, Not Null
 - status: INT (0 = Scheduled, 1 = Completed, 2 = Cancelled)
 
 clinic_locations
