@@ -1,25 +1,35 @@
 ## MySQL Database Design
 
-### Table: user
-- id: INT, Primary Key, Auto Increment
-- email: String, Not Null
-- password: String, Not Null
 
 ### Table: administrator
 - id: INT, Primary Key, Auto Increment
-- name: String, Not Null
+- username: String, Not Null
+- password: String, Not Null
 
 ### Table: patients
 - id: INT, Primary Key, Auto Increment
 - name: String, Not Null
 - email: String, Not Null
+- password: String, Not Null
 - address: String, Not Null
   
 ### Table: doctors
 - id: INT, Primary Key, Auto Increment
 - name: String, Not Null
 - speciality: String, Null
+- email: String, Null
+- password: String, Not Null
+- phone: String, Not Null
+- availableTimes: List<String> Null
 
+### Table: appointments
+- id: BIGINT, Primary Key, Auto Increment
+- doctor_id: INT, Foreign Key → doctors(id)
+- patient_id: INT, Foreign Key → patients(id)
+- apoiment_time: DATETIME, Not Null
+- status: TINYINT (0 = Scheduled, 1 = Completed, 2 = Cancelled)
+
+-----------------------
 ### Table: recurring_schedules
 - id: BIGINT, Primary Key, Auto Increment
 - doctor_id: INT, Foreign Key → doctors(id)
@@ -44,6 +54,7 @@
 - start_date_time: DATETIME, Not Null
 - end_date_time: DATETIME, Not Null
 - status: TINYINT (0 = Scheduled, 1 = Completed, 2 = Cancelled)
+------------------------------------------------------
 
 clinic_locations
 payments
