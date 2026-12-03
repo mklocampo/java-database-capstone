@@ -1,15 +1,19 @@
 ## MySQL Database Design
 
+### Table: user
+- id: INT, Primary Key, Auto Increment
+- email: String, Not Null
+- password: String, Not Null
+
 ### Table: administrator
 - id: INT, Primary Key, Auto Increment
 - name: String, Not Null
-- password: String, Not Null
-
 
 ### Table: patients
 - id: INT, Primary Key, Auto Increment
 - name: String, Not Null
-
+- email: String, Not Null
+- address: String, Not Null
   
 ### Table: doctors
 - id: INT, Primary Key, Auto Increment
@@ -48,6 +52,7 @@ payments
 
 
 ## MongoDB Collection Design
+Modelo Receta: Define un modelo de Receta de MongoDB con campos como nombreDelPaciente, medicamento y appointmentId.
 
 ### Collection: prescriptions
 {
