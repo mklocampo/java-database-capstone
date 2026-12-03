@@ -43,7 +43,7 @@
 - patient_id: INT, Foreign Key → patients(id)
 - start_date_time: DATETIME, Not Null
 - end_date_time: DATETIME, Not Null
-- status: INT (0 = Scheduled, 1 = Completed, 2 = Cancelled)
+- status: TINYINT (0 = Scheduled, 1 = Completed, 2 = Cancelled)
 
 clinic_locations
 payments
