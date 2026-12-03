@@ -11,3 +11,5 @@ MySQL utiliza entidades JPA mientras que MongoDB utiliza modelos de documentos.
 5. El repositorio accede a la base de datos correspondiente
 6. Mediante JPA se mapea la data con las clases
 7. Se retorna la información obtenida de la base de datos
+
+<img width="1920" height="1080" alt="java proyecto final" src="https://github.com/user-attachments/assets/5cdce500-dc22-4858-83ab-a0b6b4fd7b85" />
