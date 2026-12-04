@@ -63,3 +63,91 @@
 
 Let me know if you'd like a consolidated style guide for the entire HospitalCRM frontend.
  */
+
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+
+ html, body {
+     font-family: 'Arial', sans-serif;
+     background-color: #f4f4f4;
+     color: #333;
+ }
+
+ .wrapper {
+     width: 90%;
+     margin: 0 auto;
+     padding: 20px;
+ }
+
+ .main-content {
+     background-color: #fff;
+     padding: 20px;
+     border-radius: 8px;
+     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+ }
+
+ button {
+     background-color: #015c5d;
+     color: #fff;
+     border: none;
+     padding: 10px 20px;
+     border-radius: 4px;
+     cursor: pointer;
+     transition: background-color 0.3s ease, transform 0.2s ease;
+ }
+ input
+
+ input[type="date"] {
+     padding: 10px;
+     border-radius: 8px;
+     border: 1px solid #ccc;
+     height: 30px;
+     margin-left: 10px;
+     margin-top: 13px;
+ }
+
+ table {
+     width: 100%;
+     border-collapse: collapse;
+     font-family: 'Arial', sans-serif;
+     margin-top: 20px;
+ }
+
+ thead {
+     background-color: #33333310;
+     color: #fff;
+ }
+
+ tbody tr:nth-child(even) {
+     background-color: #f9f9f959;
+ }
+
+ .prescription-btn {
+     width: 30px;
+     height: 30px;
+     cursor: pointer;
+     transition: transform 0.2s ease, filter 0.2s ease;
+ }
+
+ .noPatientRecord {
+     font-size: 16px;
+     font-style: italic;
+     color: #888;
+     text-align: center;
+     margin-top: 20px;
+ }
+
+ @media (max-width: 768px) {
+     .wrapper {
+         width: 100%;
+         padding: 10px;
+     }
+
+     table {
+         font-size: 14px;
+     }
+
+     .prescription-btn {
+         width: 25px;
+         height: 25px;
+     }
+ }

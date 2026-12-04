@@ -107,3 +107,58 @@ with search, filter, and modal functionality.
 
  -->
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo/logo.png" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/adminDashboard.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../js/render.js" defer></script>
+    <script src="../js/util.js" defer></script>
+    <script src="../js/components/header.js" defer></script>
+    <script src="../js/components/footer.js" defer></script>
+    <script type="module" src="../js/components/modals.js"></script>
+</head>
+
+<body onload="renderContent()">
+    <div class="container">
+        <div class="wrapper">
+            <div id="header"></div>
+            <main class="main-content">
+                <input type="text" id="searchBar" placeholder="Search by doctor name">
+                <div class="filter-wrapper">
+                    <select id="timeFilter">
+                        <option value="">Select Time</option>
+                        <option value="AM">AM</option>
+                        <option value="PM">PM</option>
+                    </select>
+                    <select id="specialtyFilter">
+                        <option value="">Select Specialty</option>
+                        <option value="Cardiologist">Cardiologist</option>
+                        <option value="Dentist">Dentist</option>
+                        <option value="Dermatologist">Dermatologist</option>
+                        <option value="Neurologist">Neurologist</option>
+                        <option value="Pediatrician">Pediatrician</option>
+                    </select>
+                </div>
+                <div id="content"></div>
+            </main>
+            <div id="footer"></div>
+
+            <!-- Modal Structure -->
+            <div id="modal" class="modal">
+                <button id="closeModal" class="close-btn" onclick="closeModal()">&times;</button>
+                <div id="modal-body" class="modal-content"></div>
+            </div>
+
+            <!-- Load Page-Specific Logic Modules -->
+            <script type="module" src="../js/services/adminDashboard.js" defer></script>
+            <script type="module" src="../js/components/doctorCard.js" defer></script>
+        </div>
+    </div>
+</body>
+
+</html>

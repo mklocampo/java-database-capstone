@@ -1,4 +1,4 @@
-package com.project.back_end.repo;
+package com.project.back_end.repository;
 
 public interface PrescriptionRepository  {
 // 1. Extend MongoRepository:

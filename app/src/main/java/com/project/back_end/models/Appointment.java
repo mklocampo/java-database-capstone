@@ -10,10 +10,12 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
+@Table(name = "appointment")
 public class Appointment {
 
   // @Entity annotation:
@@ -58,7 +60,7 @@ private Patient patient;
 //      - Represents the date and time when the appointment is scheduled to occur.
 //      - The @Future annotation ensures that the appointment time is always in the future when the appointment is created.
 //      - It uses LocalDateTime, which includes both the date and time for the appointment.
-@Future 
+@Future(message = "Appointment time must be in the future")
 private LocalDateTime appointmentTime;
 
 // 5. 'status' field:
@@ -88,6 +90,7 @@ private LocalDateTime getEndTime() {
 //    - Description:
 //      - This method extracts only the date part from the appointmentTime field.
 //      - It returns a LocalDate object representing just the date (without the time) of the scheduled appointment.
+@Transient 
 private LocalDate getAppointmentDate() {
     return appointmentTime.toLocalDate();
   }
@@ -97,6 +100,7 @@ private LocalDate getAppointmentDate() {
 //    - Description:
 //      - This method extracts only the time part from the appointmentTime field.
 //      - It returns a LocalTime object representing just the time (without the date) of the scheduled appointment.
+@Transient 
 private LocalTime getAppointmentTimeOnly() {
     return appointmentTime.toLocalTime();
   }
@@ -147,6 +151,12 @@ public Long getId() {
 
   public void setStatus(int status) {
     this.status = status;
+  }
+
+  @Override
+  public String toString() {
+    return "Appointment [id=" + id + ", doctor=" + doctor + ", patient=" + patient + ", appointmentTime="
+        + appointmentTime + ", status=" + status + "]";
   }
 
 }
