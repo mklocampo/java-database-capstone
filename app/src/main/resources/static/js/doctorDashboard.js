@@ -52,3 +52,92 @@
     - Call renderContent() (assumes it sets up the UI layout)
     - Call loadAppointments() to display today's appointments by default
 */
+//doctorDashboard.js
+import { getAllAppointments } from './services/appointmentRecordService.js';
+import { createPatientRow } from './components/patientRows.js';
+
+const patientTableBody = document.getElementById('patientTableBody');
+
+function getTodayLocalDate() {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, '0');
+    const day = String(today.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
+let selectedDate = getTodayLocalDate();
+const token = localStorage.getItem('token');
+let patientName = "null";
+
+const searchBar = document.getElementById('searchBar');
+if (searchBar) {
+    searchBar.addEventListener('input', () => {
+        const trimmedValue = searchBar.value.trim();
+        patientName = trimmedValue !== '' ? trimmedValue : "null";
+        loadAppointments();
+    });
+}
+
+const todayButton = document.getElementById('todayButton');
+if (todayButton) {
+    todayButton.addEventListener('click', () => {
+        selectedDate = getTodayLocalDate();
+        const datePicker = document.getElementById('datePicker');
+        if (datePicker) {
+            datePicker.value = selectedDate;
+        }
+        loadAppointments();
+    });
+}
+
+const datePicker = document.getElementById('datePicker');
+if (datePicker) {
+    datePicker.value = selectedDate;
+    datePicker.addEventListener('change', () => {
+        selectedDate = datePicker.value;
+        loadAppointments();
+    });
+}
+
+async function loadAppointments() {
+    try {
+        const appointments = await getAllAppointments(selectedDate, patientName, token);
+        patientTableBody.innerHTML = '';
+
+        if (!appointments || appointments.length === 0) {
+            patientTableBody.innerHTML = `
+                <tr>
+                    <td colspan="5" style="text-align: center;">No Appointments found for selected date.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        appointments.forEach(appointment => {
+            const patient = {
+                id: appointment.patient.id,
+                name: appointment.patient.name,
+                phone: appointment.patient.phone,
+                email: appointment.patient.email
+            };
+
+            const row = createPatientRow(patient, appointment.id, appointment.doctor.id);
+            patientTableBody.appendChild(row);
+        });
+    } catch (error) {
+        console.error('Error loading appointments:', error);
+        patientTableBody.innerHTML = `
+            <tr>
+                <td colspan="5" style="text-align: center;">Error loading appointments. Try again later.</td>
+            </tr>
+        `;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (typeof renderContent === 'function') {
+        renderContent();
+    }
+    loadAppointments();
+});

@@ -100,49 +100,55 @@ This file defines the Doctor Dashboard interface, allowing doctors to view and m
     * Properly close the `<body>` and `<html>` tags to complete the document.
  -->
 
- <!DOCTYPE html>
- <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <link rel="icon" type="image/svg+xml" href="../assets/images/logo/logo.png" />
-        <title>Doctor Dashboard</title>
-        <link rel="stylesheet" href="../assets/css/doctorDashboard.css">
-        <link rel="stylesheet" href="../assets/css/adminDashboard.css">
-        <link rel="stylesheet" href="../assets/css/style.css">
-        <script src="../js/render.js" defer></script>
-        <script src="../js/util.js" defer></script>
-        <script src="../js/components/header.js" defer></script>
-        <script src="../js/components/footer.js" defer></script>
-        <script src="../js/components/patientRows.js" defer></script>
-        <script src="../js/services/patientServices.js" defer></script>
-        <script src="../js/doctorDashboard.js" type="module" defer></script>
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
-    </head>
-    <body onload="renderContent()">
-        <div class="container">
-            <div class="wrapper">
-                <div id="header"></div>
-                <main class="main-content">
-                    <input type="text" id="searchBar" class="searchBar" placeholder="Search Bar for custom output" />
-                    <div class="filter-section">
-                        <button id="todayButton">Today</button>
-                        <input type="date" id="datePicker" />
-                    </div>
-                    <table id="patientTable" class="patient-table">
-                        <thead>
-                            <tr>
-                                <th>Patient ID</th>
-                                <th>Name</th>
-                                <th>Phone No.</th>
-                                <th>Email</th>
-                                <th>Prescription</th>
-                            </tr>
-                        </thead>
-                        <tbody id="patientTableBody"></tbody>
-                    </table>
-                </main>
-                <div id="footer"></div>
-            </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" th:href="@{/assets/images/logo/logo.png}" />
+    <title>Doctor Dashboard</title>
+
+    <link rel="stylesheet" th:href="@{/assets/css/doctorDashboard.css}">
+    <link rel="stylesheet" th:href="@{/assets/css/style.css}">
+
+    <script th:src="@{/js/util.js}" defer></script>
+    <script th:src="@{/js/render.js}" defer></script>
+    <script type="module" th:src="@{/js/components/header.js}" defer></script>
+    <script th:src="@{/js/components/footer.js}" defer></script>
+
+    <script type="module" th:src="@{/js/components/patientRows.js}" defer></script>
+    <script type="module" th:src="@{/js/services/patientServices.js}" defer></script>
+    <script th:src="@{/js/doctorDashboard.js}" type="module" defer></script>
+
+</head>
+
+<body onload="renderContent()">
+    <div class="container">
+        <div class="wrapper">
+            <div id="header"></div>
+            <main class="main-content">
+                <input type="text" id="searchBar" class="searchBar" placeholder="Search by doctor's name" autocomplete="off" />
+                <div class="filter-section">
+                    <button id="todayButton">Today</button>
+                    <input type="date" id="datePicker" />
+                </div>
+                <table id="patientTable" class="patient-table">
+                    <thead>
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Name</th>
+                            <th>Phone No.</th>
+                            <th>Email</th>
+                            <th>Prescription</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientTableBody"></tbody>
+                </table>
+            </main>
+            <div id="footer"></div>
         </div>
-    </body>
- </html>
+    </div>
+</body>
+
+</html>

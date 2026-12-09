@@ -34,7 +34,7 @@ function renderAppointments(appointments) {
 
   const actionTh = document.querySelector("#patientTable thead tr th:last-child");
   if (actionTh) {
-    actionTh.style.display = "table-cell"; // Always show "Actions" column
+    actionTh.style.display = "table-cell";
   }
 
   if (!appointments.length) {
@@ -62,7 +62,6 @@ function renderAppointments(appointments) {
 }
 
 function redirectToUpdatePage(appointment) {
-  // Prepare the query parameters
   const queryString = new URLSearchParams({
     appointmentId: appointment.id,
     patientId: appointment.patientId,
@@ -73,14 +72,11 @@ function redirectToUpdatePage(appointment) {
     appointmentTime: appointment.appointmentTimeOnly,
   }).toString();
 
-  // Redirect to the update page with the query string
   setTimeout(() => {
     window.location.href = `/pages/updateAppointment.html?${queryString}`;
   }, 100);
 }
 
-
-// Search and Filter Listeners
 document.getElementById("searchBar").addEventListener("input", handleFilterChange);
 document.getElementById("appointmentFilter").addEventListener("change", handleFilterChange);
 
@@ -92,6 +88,10 @@ async function handleFilterChange() {
   const condition = filterValue === "allAppointments" ? null : filterValue || null;
 
   try {
+    if (!condition && !name) {
+      renderAppointments(allAppointments);
+      return;
+    }
     const response = await filterAppointments(condition, name, token);
     const appointments = response?.appointments || [];
     filteredAppointments = appointments.filter(app => app.patientId === patientId);

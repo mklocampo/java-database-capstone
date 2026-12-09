@@ -40,26 +40,82 @@ Import the overlay function for booking appointments from loggedPatient.js
   Return the complete doctor card element
 */
 
+// doctorCard.js
+import { deleteDoctor } from "../services/doctorServices.js";
+import { getPatientData } from "../services/patientServices.js";
+import { showBookingOverlay } from "../loggedPatient.js";
+
+const DAY_NAMES = {
+  1: "Mon",
+  2: "Tue",
+  3: "Wed",
+  4: "Thu",
+  5: "Fri",
+  6: "Sat",
+  7: "Sun"
+};
+
+function formatTime(timeStr) {
+  if (!timeStr) return "";
+  return timeStr.slice(0, 5); 
+}
+
+function formatAvailableTimes(availableTimes) {
+  if (!Array.isArray(availableTimes) || availableTimes.length === 0) {
+    return "Not specified";
+  }
+
+  // Sort by day of the week and start time
+  const sorted = [...availableTimes].sort((a, b) => {
+    if (a.dayOfWeek !== b.dayOfWeek) return a.dayOfWeek - b.dayOfWeek;
+    return (a.startTime || "").localeCompare(b.startTime || "");
+  });
+
+  // Group blocks by day of the week
+  const groupedByDay = {};
+  for (const slot of sorted) {
+    const dayLabel = DAY_NAMES[slot.dayOfWeek] || `Day ${slot.dayOfWeek}`;
+    const range = `${formatTime(slot.startTime)}-${formatTime(slot.endTime)}`;
+    if (!groupedByDay[dayLabel]) {
+      groupedByDay[dayLabel] = [];
+    }
+    groupedByDay[dayLabel].push(range);
+  }
+
+  return Object.entries(groupedByDay)
+    .map(([day, ranges]) => `${day}: ${ranges.join(", ")}`)
+    .join(" | ");
+}
+
 export function createDoctorCard(doctor) {
   const card = document.createElement("div");
   card.classList.add("doctor-card");
   const role = localStorage.getItem("userRole");
+
   const infoDiv = document.createElement("div");
   infoDiv.classList.add("doctor-info");
+
   const name = document.createElement("h3");
   name.textContent = doctor.name;
+
   const specialization = document.createElement("p");
-  specialization.textContent = `Specialization: ${doctor.specialization}`;
+  specialization.innerHTML  = `<span class="field-label">Specialization: </span>${doctor.specialty || doctor.specialization || "N/A"}`;
+
   const email = document.createElement("p");
-  email.textContent = `Email: ${doctor.email}`;
+  email.innerHTML  = `<span class="field-label">Email: </span>${doctor.email}`;
+
   const availability = document.createElement("p");
-  availability.textContent = `Available Times: ${doctor.availableTimes.join(", ")}`;
+  const times = formatAvailableTimes(doctor.availableTimes);
+  availability.innerHTML  = `<span class="field-label">Available Times: </span>${times}`;
+
   infoDiv.appendChild(name);
   infoDiv.appendChild(specialization);
   infoDiv.appendChild(email);
   infoDiv.appendChild(availability);
+
   const actionsDiv = document.createElement("div");
   actionsDiv.classList.add("card-actions");
+
   if (role === "admin") {
     const removeBtn = document.createElement("button");
     removeBtn.textContent = "Delete";
@@ -68,8 +124,15 @@ export function createDoctorCard(doctor) {
         try {
           const token = localStorage.getItem("token");
           const response = await deleteDoctor(doctor.id, token);
+          if (response.success) {
+            alert(response.message || "Doctor deleted successfully.");
+            card.remove();
+          } else {
+            alert(response.message || "Failed to delete doctor.");
+          }
         } catch (error) {
           console.error("Error deleting doctor:", error);
+          alert("An error occurred while deleting the doctor.");
         }
       }
     });
@@ -89,7 +152,9 @@ export function createDoctorCard(doctor) {
       const patientData = await getPatientData(token);
       showBookingOverlay(e, doctor, patientData);
     });
-  } 
+    actionsDiv.appendChild(bookNow);
+  }
+
   card.appendChild(infoDiv);
   card.appendChild(actionsDiv);
 

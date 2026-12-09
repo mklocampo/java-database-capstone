@@ -2,6 +2,8 @@ package com.project.back_end.models;
 
 import java.sql.Time;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -22,6 +24,7 @@ public class DoctorAvailableTimes {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "doctor_id", nullable = false)
+    @JsonIgnore
     private Doctor doctor;
 
     @NotNull(message = "Day of week is required")
@@ -89,7 +92,7 @@ public class DoctorAvailableTimes {
 
     @Override
     public String toString() {
-        return "DoctorAvailableTimes [id=" + id + ", doctor=" + doctor + ", dayOfWeek=" + dayOfWeek
+        return "DoctorAvailableTimes [id=" + id + ", dayOfWeek=" + dayOfWeek
                 + ", startTime=" + startTime + ", endTime=" + endTime + ", appointmentDurationMinutes="
                 + appointmentDurationMinutes + "]";
     }

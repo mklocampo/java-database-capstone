@@ -3,6 +3,8 @@ package com.project.back_end.models;
 import java.sql.Time;
 import java.time.LocalDate;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -25,6 +27,7 @@ public class ScheduleException {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "doctor_id", nullable = false)
+    @JsonIgnore
     private Doctor doctor;
 
     @NotNull(message = "date is required")
@@ -100,7 +103,7 @@ public class ScheduleException {
 
     @Override 
     public String toString() {
-        return "ScheduleException [id=" + id + ", doctor=" + doctor + ", date=" + date + ", startTime=" + startTime
+        return "ScheduleException [id=" + id + ", date=" + date + ", startTime=" + startTime
                 + ", endTime=" + endTime + ", isAvailable=" + isAvailable + ", reason=" + reason + "]";
     }
 

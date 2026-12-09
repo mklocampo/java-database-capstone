@@ -108,7 +108,6 @@ public class Doctor {
     // "10:00-11:00").
     // - The @ElementCollection annotation ensures that the list of time slots is
     // stored as a separate collection in the database.
-    
     //@ElementCollection
     //private List<String> availableTimes;
 
@@ -176,6 +175,11 @@ public class Doctor {
     }
     public void setAvailableTimes(List<DoctorAvailableTimes> availableTimes) {
         this.availableTimes = availableTimes;
+        if (availableTimes != null) {
+            for (DoctorAvailableTimes slot : availableTimes) {
+                slot.setDoctor(this);
+            }
+        }
     }
 
     /*public List<String> getAvailableTimes() {
@@ -189,7 +193,7 @@ public class Doctor {
     @Override
     public String toString() {
         return "Doctor [id=" + id + ", name=" + name + ", specialty=" + specialty + ", email=" + email
-                + ", password=" + password + ", phone=" + phone + ", availableTimes=" + availableTimes + "]";
+                + ", phone=" + phone + ", availableTimes=" + availableTimes + "]";
     }
 
 }

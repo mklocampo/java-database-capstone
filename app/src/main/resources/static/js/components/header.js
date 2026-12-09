@@ -1,3 +1,4 @@
+//header.js
 /*
   Step-by-Step Explanation of Header Section Rendering
 
@@ -156,20 +157,26 @@ export function renderHeader() {
     localStorage.removeItem("token");
     headerDiv.innerHTML = `
       <header class="header">
-        <div class="logo-section">
-          <img src="../assets/images/logo/logo.png" alt="Hospital CRM Logo" class="logo-img">
-          <span class="logo-title">Hospital CMS</span>
-        </div>
+        <a href="http://localhost:8080/" style="text-decoration: none; color: inherit;">
+          <div class="logo-section">
+            <img src="../assets/images/logo/logo.png" alt="Hospital CRM Logo" class="logo-img">
+            <span class="logo-title">Hospital CMS</span>
+          </div>
+        </a>
       </header>`;
     return;
   }
+
   const role = localStorage.getItem("userRole");
   const token = localStorage.getItem("token");
+
   let headerContent = `<header class="header">
-         <div class="logo-section">
-           <img src="../assets/images/logo/logo.png" alt="Hospital CRM Logo" class="logo-img">
-           <span class="logo-title">Hospital CMS</span>
-         </div>
+          <a href="http://localhost:8080/" style="text-decoration: none; color: inherit;">
+            <div class="logo-section">
+              <img src="../assets/images/logo/logo.png" alt="Hospital CRM Logo" class="logo-img">
+              <span class="logo-title">Hospital CMS</span>
+            </div>
+          </a>
          <nav>`;
   if ((role === "loggedPatient" || role === "admin" || role === "doctor") && !token) {
     localStorage.removeItem("userRole");
@@ -195,10 +202,12 @@ export function renderHeader() {
            <a href="#" onclick="logoutPatient()">Logout</a>`;
   }
 
+  headerContent += `</nav></header>`;
   headerDiv.innerHTML = headerContent;
   attachHeaderButtonListeners();
 }
 
+window.logout = logout;
+window.logoutPatient = logoutPatient;
 
-
-
+renderHeader();

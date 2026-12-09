@@ -1,17 +1,20 @@
-<!-- patientAppointment.html -->
+<!-- patientAppointments.html -->
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" type="image/svg+xml" href="../assets/images/logo/logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../assets/images/logo/logo.png" />
   <title>Patient Appointments</title>
+
   <link rel="stylesheet" href="../assets/css/adminDashboard.css">
   <link rel="stylesheet" href="../assets/css/doctorDashboard.css">
   <link rel="stylesheet" href="../assets/css/style.css">
-  <script src="../js/render.js" defer></script>
+
   <script src="../js/util.js" defer></script>
-  <script src="../js/components/header.js" defer></script>
+  <script src="../js/render.js" defer></script>
+  <script type="module" src="../js/components/header.js" defer></script>
   <script src="../js/components/footer.js" defer></script>
   <script type="module" src="../js/patientAppointment.js" defer></script>
 </head>
@@ -20,9 +23,9 @@
   <div class="container">
     <div class="wrapper">
       <div id="header"></div>
-      <div class="main-content">
+      <main class="main-content">
         <h2>Patient <span>Appointment</span></h2>
-        <input type="text" id="searchBar" class="searchBar" placeholder="Search Bar for custom output" />
+        <input type="text" id="searchBar" class="searchBar" placeholder="Search by doctor's name" autocomplete="off" />
                 <div class="filter-wrapper">
                     <select class="filter-select" id="appointmentFilter">
                         <option value="allAppointments">All Appointments</option>
@@ -44,7 +47,7 @@
             <!-- rows will be inserted here dynamically -->
           </tbody>
         </table>
-      </div>
+      </main>
       <div id="footer"></div>
     </div>
   </div>

@@ -1,4 +1,4 @@
-/* this is the style sheet file for index.htlm  */
+/* this is the style sheet file for index.html  */
 
 /* 
 **Global Reset (`*`)**
@@ -62,7 +62,7 @@
 
  button { background-color: #015c5d; color: white; border: none; border-radius: 12px; padding: 10px 20px; width: 200px; margin-top: 10px; cursor: pointer; font-size: 16px; }
 
- .main-content { flex-grow: 1; padding: 40px; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center; background-image: url('../images/background.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; }
+ .main-content { flex-grow: 1; padding: 40px; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center;  background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; }
 
   .close-btn { background-color: #A62B1F; color: white; border: none; border-radius: 12px; padding: 10px 20px; width: 200px; margin-top: 10px; cursor: pointer; font-size: 16px; }
 

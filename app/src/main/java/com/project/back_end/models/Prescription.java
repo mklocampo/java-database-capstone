@@ -3,7 +3,6 @@ package com.project.back_end.models;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import jakarta.persistence.GeneratedValue;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
@@ -23,7 +22,6 @@ public class Prescription {
   // - The id is of type String, which is commonly used for MongoDB's ObjectId as
   // it stores IDs as strings in the database.
   @Id
-  @GeneratedValue(generator = "uuid")
   private String id;
 
   // 2. 'patientName' field:

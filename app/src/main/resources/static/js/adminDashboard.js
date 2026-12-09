@@ -70,3 +70,170 @@
 
     If saving fails, show an error message
 */
+
+//adminDashboard.js
+import { openModal } from './components/modals.js';
+import { getDoctors, filterDoctors, saveDoctor } from './services/doctorServices.js';
+import { createDoctorCard } from './components/doctorCard.js';
+
+let latestRequestId = 0;
+
+function debounce(func, delay = 300) {
+  let timeoutId;
+  return (...args) => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => func.apply(this, args), delay);
+  };
+}
+
+document.addEventListener('click', (e) => {
+  if (e.target && e.target.id === 'addDocBtn') {
+    openModal('addDoctor');
+  }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  setupViewToggle();
+  loadDoctorCards();
+});
+
+document.getElementById("searchBar")?.addEventListener("input", debounce(filterDoctorsOnChange, 300));
+document.getElementById("filterTime")?.addEventListener("change", filterDoctorsOnChange);
+document.getElementById("filterSpecialty")?.addEventListener("change", filterDoctorsOnChange);
+
+function renderDoctorCards(doctors) {
+  const contentDiv = document.getElementById("content");
+  contentDiv.innerHTML = "";
+  doctors.forEach(doctor => {
+    const card = createDoctorCard(doctor);
+    contentDiv.appendChild(card);
+  });
+}
+
+async function loadDoctorCards() {
+  showLoading("Loading doctors...", "content");
+  try {
+    const doctors = await getDoctors();
+    const contentDiv = document.getElementById("content");
+    contentDiv.innerHTML = "";
+
+    if (doctors && doctors.length > 0) {
+      renderDoctorCards(doctors);
+    } else if (contentDiv) {
+      contentDiv.innerHTML = '<p>Doctors not found.</p>';
+    }
+  } catch (error) {
+    console.error("Failed to load doctors:", error);
+  }
+}
+
+async function filterDoctorsOnChange() {
+  const currentRequestId = ++latestRequestId;
+  showLoading("Filtering results...", "content");
+  
+  try {
+    const searchBar = document.getElementById("searchBar").value.trim();
+    const filterTime = document.getElementById("filterTime").value;
+    const filterSpecialty = document.getElementById("filterSpecialty").value;
+
+    const name = searchBar.length > 0 ? searchBar : null;
+    const time = filterTime.length > 0 ? filterTime : null;
+    const specialty = filterSpecialty.length > 0 ? filterSpecialty : null;
+
+    const { doctors } = await filterDoctors(name, time, specialty);
+
+    // If the user has already performed another search by the time this response arrives, we disregard this one.
+    if (currentRequestId !== latestRequestId) return;
+
+    const contentDiv = document.getElementById("content");
+    contentDiv.innerHTML = "";
+
+    if (doctors && doctors.length > 0) {
+       renderDoctorCards(doctors);
+    } else {
+      contentDiv.innerHTML = "<p>No doctors found with the given filters.</p>";
+    }
+  } catch (error) {
+    if (currentRequestId !== latestRequestId) return;
+    console.error("Failed to filter doctors:", error);
+    alert("An error occurred while filtering doctors.");
+  }
+}
+
+window.adminAddDoctor = async function (event) {
+  if (event) event.preventDefault();
+
+  try {
+    const name = document.getElementById('doctorName')?.value.trim();
+    const email = document.getElementById('doctorEmail')?.value.trim();
+    const phone = document.getElementById('doctorPhone')?.value.trim();
+    const password = document.getElementById('doctorPassword')?.value;
+    const specialty = document.getElementById('specialization')?.value;
+
+    // Build a list of DoctorAvailableTimes from the modal rows
+    const scheduleRows = document.querySelectorAll('#scheduleRowsContainer .schedule-row');
+    const availableTimes = [];
+
+    for (const row of scheduleRows) {
+      const dayOfWeek = parseInt(row.querySelector('.slot-day')?.value, 10);
+      const startRaw = row.querySelector('.slot-start')?.value;
+      const endRaw = row.querySelector('.slot-end')?.value;
+      const appointmentDurationMinutes = parseInt(row.querySelector('.slot-duration')?.value, 10) || 60;
+
+      if (!startRaw || !endRaw) {
+        alert('Please complete start and end times for all schedule slots.');
+        return;
+      }
+
+      if (startRaw >= endRaw) {
+        alert('Start time must be earlier than end time in every schedule slot.');
+        return;
+      }
+
+      availableTimes.push({
+        dayOfWeek,
+        startTime: startRaw.length === 5 ? `${startRaw}:00` : startRaw,
+        endTime: endRaw.length === 5 ? `${endRaw}:00` : endRaw,
+        appointmentDurationMinutes
+      });
+    }
+
+    if (!name || !email || !phone || !password || !specialty) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+
+    if (availableTimes.length === 0) {
+      alert('Please add at least one availability time slot.');
+      return;
+    }
+
+    const token = localStorage.getItem('token');
+    if (!token) {
+      alert('Authentication token not found. Please log in again.');
+      return;
+    }
+
+    const doctor = {
+      name,
+      email,
+      phone,
+      password,
+      specialty,
+      availableTimes
+    };
+
+    const response = await saveDoctor(doctor, token);
+
+    if (response.success) {
+      alert(response.message || 'Doctor added successfully!');
+      document.getElementById('modal').style.display = 'none';
+      loadDoctorCards();
+    } else {
+      alert(response.message || 'Failed to add doctor.');
+    }
+  } catch (error) {
+    console.error('Error adding doctor:', error);
+    alert('An error occurred while adding the doctor.');
+  }
+};

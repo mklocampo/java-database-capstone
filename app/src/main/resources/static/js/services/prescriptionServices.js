@@ -1,7 +1,7 @@
 // prescriptionServices.js
 import { API_BASE_URL } from '../config/config.js'
-
 const PRESCRITION_API = API_BASE_URL + "/prescription"
+
 export async function savePrescription(prescription, token) {
   try {
     const response = await fetch(`${PRESCRITION_API}/${token}`, {
@@ -11,12 +11,12 @@ export async function savePrescription(prescription, token) {
       },
       body: JSON.stringify(prescription)
     });
-    const result = await response.json();
+    const result = await response.json().catch(() => ({}));
     return { success: response.ok, message: result.message }
   }
   catch (error) {
     console.error("Error :: savePrescription :: ", error)
-    return { success: false, message: result.message }
+    return { success: false,  message: error.message || "Network error. Please try again later." }
   }
 }
 
@@ -38,7 +38,7 @@ export async function getPrescription(appointmentId, token) {
     const result = await response.json();
     console.log(result)
     console.log(result)
-    return result; // This should be your prescription object
+    return result;
   } catch (error) {
     console.error("Error :: getPrescription ::", error);
     throw error;

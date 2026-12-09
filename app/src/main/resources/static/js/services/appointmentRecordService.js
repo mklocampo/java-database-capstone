@@ -2,14 +2,12 @@
 import { API_BASE_URL } from "../config/config.js";
 const APPOINTMENT_API = `${API_BASE_URL}/appointments`;
 
-
 //This is for the doctor to get all the patient Appointments
 export async function getAllAppointments(date, patientName, token) {
   const response = await fetch(`${APPOINTMENT_API}/${date}/${patientName}/${token}`);
   if (!response.ok) {
     throw new Error("Failed to fetch appointments");
   }
-
   return await response.json();
 }
 
@@ -23,7 +21,7 @@ export async function bookAppointment(appointment, token) {
       body: JSON.stringify(appointment)
     });
 
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
     return {
       success: response.ok,
       message: data.message || "Something went wrong"
@@ -47,7 +45,7 @@ export async function updateAppointment(appointment, token) {
       body: JSON.stringify(appointment)
     });
 
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
     return {
       success: response.ok,
       message: data.message || "Something went wrong"
