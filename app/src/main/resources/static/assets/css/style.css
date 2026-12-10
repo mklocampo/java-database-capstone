@@ -1,6 +1,14 @@
 /* This is the style sheet for global change across the files. */
 
 /* style.css */
+
+.field-label {
+  color: black;
+}
+
+
+
+
 .header {
   display: flex;
   justify-content: space-between;
@@ -14,7 +22,7 @@
 }
 
 /* Logo section with image + title */
-.logo-link {
+.logo-section {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -86,7 +94,7 @@ nav a:hover {
 .footer {
   background-color: #f4f4f4;
   color: #fff;
-  padding: 40px 20px;
+  padding: 20px 20px;
   border-top: 2px solid #f4f4f4;
 
 }
@@ -96,15 +104,15 @@ nav a:hover {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 30px;
-  max-width: 1200px;
+  max-width: 1300px;
   margin: 0 auto;
 }
 
 .footer-logo {
   flex: 1 1 250px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  /*flex-direction: column;*/
+  align-items: center;
   gap: 15px;
 }
 
@@ -120,10 +128,10 @@ nav a:hover {
 
 .footer-links {
   display: flex;
-  flex: 2 1 500px;
+  /*flex: 2 1 500px;*/
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 200px;
 }
 
 .footer-column {
@@ -290,14 +298,16 @@ nav a:hover {
   color: #555;
 }
 
+
+
 .card-actions {
-  background-color: #e28282;
+  background-color: #015c5d;
   padding: 10px;
   text-align: center;
 }
 
 .card-actions:hover {
-  background-color: #d26969;
+  background-color: #003e3e;
 }
 
 .card-actions button {
@@ -306,12 +316,16 @@ nav a:hover {
   color: #fff;
   font-weight: bold;
   cursor: pointer;
+  border-radius: 10px;
 }
 
 .card-actions button:hover {
   color: #fff;
   border-color: #015c5d;
 }
+
+
+
 
 #roleSelector {
   width: auto;
@@ -408,19 +422,27 @@ span {
 }
 
 .view-btn {
-  padding: 8px 12px;
-  border: 1px solid #ccc;
   background-color: #fff;
+  color: black;
+  border: none;
   border-radius: 6px;
+  padding: 5px 5px;
+  width: 80px;
   cursor: pointer;
-  font-weight: 500;
+  font-size: 16px;
+  border: 1px solid #ccc;
   transition: all 0.2s;
 }
-
+.view-btn:hover {
+  background-color: #dcdcdc;
+}
 .view-btn.active {
-  background-color: #244557;
-  color: #fff;
-  border-color: #244557;
+  background-color: #015c5d;
+  color: white;
+  font-weight: bold;
+}
+.view-btn.active:hover {
+  background-color: #003e3e;
 }
 
 /* --- VISTA EN TABLA  --- */
@@ -463,14 +485,12 @@ span {
   display: none;
 }
 
-/* Cada doctor es una fila compacta de 5 columnas */
 #content.table-view .doctor-card {
   display: grid;
   grid-template-columns: 1.4fr 1.1fr 1.6fr 2.2fr 110px;
   align-items: center;
   gap: 12px;
   padding: 8px 14px;
-  /* Filas mucho más delgadas */
   min-height: 42px;
   margin: 0;
   border: none;
@@ -483,7 +503,6 @@ span {
 
 #content.table-view .doctor-card:nth-child(even) {
   background-color: #fafafa;
-  /* Efecto cebra suave para leer mejor las filas */
 }
 
 #content.table-view .doctor-card:hover {
@@ -492,7 +511,6 @@ span {
 
 #content.table-view .doctor-info {
   display: contents;
-  /* Pone cada <h3/p> directo en su columna */
 }
 
 #content.table-view .doctor-info h3 {
@@ -515,13 +533,13 @@ span {
 #content.table-view .card-actions {
   display: flex;
   justify-content: flex-end;
+  border-radius: 10px;
   margin: 0;
 }
 
 #content.table-view .card-actions button {
   padding: 5px 10px;
   font-size: 0.8rem;
-  border-radius: 4px;
   width: 100%;
   margin: 0;
 }
@@ -545,7 +563,6 @@ span {
   height: 40px;
   border: 4px solid #e0e0e0;
   border-top: 4px solid #2c7be5;
-  /* Color azul principal */
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
   margin-bottom: 12px;

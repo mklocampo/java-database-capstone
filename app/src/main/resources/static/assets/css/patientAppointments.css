@@ -1,0 +1,119 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body,
+html {
+  height: 100%;
+  font-family: 'Roboto', sans-serif;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #003e3e;
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 20px 40px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background-image: url('../images/defineRole/index.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+button {
+  background-color: #015c5d;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  width: 200px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #003e3e;
+}
+
+.close-btn {
+  background-color: #A62B1F;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  width: 200px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.close-btn:hover {
+  background-color: #A62B1F;
+}
+
+.adminBtn {
+  background-color: #f4f4f4;
+  color: #333;
+  font-weight: bold;
+  width: 120px;
+  padding: 10px 10px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: inline-flex;       
+  justify-content: center;    
+  align-items: center; 
+}
+
+.adminBtn:hover {
+    background-color: #dcdcdc;
+    text-decoration: none;
+}
+
+
+
+
+.patient-table{
+    display: flex;
+    justify-content: center;
+}
+#patientTable{
+  width: 90%;
+}
+#patientTableBody tr{
+  height: 40px;
+}
+#patientTableBody td{
+  text-align: left;
+}
+
+.prescription-btn {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.noPatientRecord {
+    font-size: 16px;
+    font-style: italic;
+    color: #888;
+    text-align: center;
+    margin-top: 20px;
+}

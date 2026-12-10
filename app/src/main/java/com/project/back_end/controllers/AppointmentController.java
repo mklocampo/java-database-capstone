@@ -163,6 +163,8 @@ public class AppointmentController {
         return ResponseEntity.ok(Map.of("message", "Appointment successfully cancelled."));
     }
 
+
+    
     @PutMapping("/status/{id}/{status}/{token}")
     public ResponseEntity<Map<String, String>> changeAppointmentStatus(
             @PathVariable Long id,

@@ -153,8 +153,7 @@ public class AppointmentService {
         Appointment appointment = appointmentOptional.get();
         Long ownerPatientId = appointment.getPatient().getId();
         if (!ownerPatientId.equals(patientId)) {
-            throw new SecurityException(
-                    "You do not have permission to cancel this appointment: the patient ID does not match.");
+            throw new SecurityException("You do not have permission to cancel this appointment: the patient ID does not match.");
         }
 
         appointmentRepository.delete(appointment);

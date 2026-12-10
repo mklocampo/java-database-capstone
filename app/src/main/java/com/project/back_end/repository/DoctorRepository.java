@@ -36,8 +36,10 @@ public interface DoctorRepository extends JpaRepository<Doctor, Long> {
    // - Return type: List<Doctor>
    // - Parameters: String name
    // public List<Doctor> findByNameLike(String name);
-   @Query("SELECT d FROM Doctor d WHERE LOWER(d.name) LIKE LOWER(CONCAT('%', :name, '%'))")
-   public List<Doctor> findByNameLike(@Param("name") String name);
+   @Query("SELECT d FROM Doctor d " +
+   "WHERE LOWER(d.name) LIKE LOWER(CONCAT('%', :name, '%'))")
+   public List<Doctor> findByNameLike(
+      @Param("name") String name);
 
    // - **findByNameContainingIgnoreCaseAndSpecialtyIgnoreCase**:
    // - This method retrieves a list of Doctors where the name contains the search
@@ -63,19 +65,45 @@ public interface DoctorRepository extends JpaRepository<Doctor, Long> {
 
 
    
-   @Query("SELECT DISTINCT d FROM Doctor d JOIN d.availableTimes t WHERE t.startTime >= :start AND t.startTime < :end")
-   public List<Doctor> findByTimeRange(@Param("start") Time start, @Param("end") Time end);
+   
+   @Query("SELECT DISTINCT d FROM Doctor d " +
+   "JOIN d.availableTimes t " +
+   "WHERE t.startTime >= :start " +
+   "AND t.startTime < :end")
+   public List<Doctor> findByTimeRange(
+      @Param("start") Time start, 
+      @Param("end") Time end);
 
-   @Query("SELECT DISTINCT d FROM Doctor d JOIN d.availableTimes t WHERE LOWER(d.name) LIKE LOWER(CONCAT('%', :name, '%')) AND t.startTime >= :start AND t.startTime < :end")
-   public List<Doctor> findByNameAndTimeRange(@Param("name") String name, @Param("start") Time start,
-         @Param("end") Time end);
+   @Query("SELECT DISTINCT d FROM Doctor d " +
+   "JOIN d.availableTimes t " +
+   "WHERE LOWER(d.name) LIKE LOWER(CONCAT('%', :name, '%')) " +
+   "AND t.startTime >= :start " +
+   "AND t.startTime < :end")
+   public List<Doctor> findByNameAndTimeRange(
+      @Param("name") String name, 
+      @Param("start") Time start,
+      @Param("end") Time end);
 
-   @Query("SELECT DISTINCT d FROM Doctor d JOIN d.availableTimes t WHERE LOWER(d.specialty) = LOWER(:specialty) AND t.startTime >= :start AND t.startTime < :end")
-   public List<Doctor> findBySpecialtyAndTimeRange(@Param("specialty") String specialty, @Param("start") Time start,
-         @Param("end") Time end);
+   @Query("SELECT DISTINCT d FROM Doctor d " +
+   "JOIN d.availableTimes t " +
+   "WHERE LOWER(d.specialty) = LOWER(:specialty) " +
+   "AND t.startTime >= :start " +
+   "AND t.startTime < :end")
+   public List<Doctor> findBySpecialtyAndTimeRange(
+      @Param("specialty") String specialty, 
+      @Param("start") Time start,
+      @Param("end") Time end);
 
-   @Query("SELECT DISTINCT d FROM Doctor d JOIN d.availableTimes t WHERE LOWER(d.name) LIKE LOWER(CONCAT('%', :name, '%')) AND LOWER(d.specialty) = LOWER(:specialty) AND t.startTime >= :start AND t.startTime < :end")
-   public List<Doctor> findByNameAndSpecialtyAndTimeRange(@Param("name") String name,
-         @Param("specialty") String specialty, @Param("start") Time start, @Param("end") Time end);
+   @Query("SELECT DISTINCT d FROM Doctor d " +
+   "JOIN d.availableTimes t " +
+   "WHERE LOWER(d.name) LIKE LOWER(CONCAT('%', :name, '%')) " +
+   "AND LOWER(d.specialty) = LOWER(:specialty) " +
+   "AND t.startTime >= :start " +
+   "AND t.startTime < :end")
+   public List<Doctor> findByNameAndSpecialtyAndTimeRange(
+      @Param("name") String name,
+      @Param("specialty") String specialty, 
+      @Param("start") Time start, 
+      @Param("end") Time end);
 
 }

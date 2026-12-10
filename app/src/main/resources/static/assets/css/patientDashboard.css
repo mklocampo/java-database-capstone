@@ -1,14 +1,94 @@
 /* This is the style sheet for the patientDashboard.html */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-.card-actions {
-  background-color: #015c5d;
-  padding: 10px;
+body,
+html {
+  height: 100%;
+  font-family: 'Roboto', sans-serif;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #003e3e;
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 20px 40px 40px 40px;
+  display: flex;
+  flex-direction: column;
   text-align: center;
+  background-image: url('../images/defineRole/index.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
-.card-actions:hover {
-  background-color: #1c3745;
+button {
+  background-color: #015c5d;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  width: 200px;
+  cursor: pointer;
+  font-size: 16px;
 }
+
+button:hover {
+  background-color: #003e3e;
+}
+
+.close-btn {
+  background-color: #A62B1F;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  width: 200px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.close-btn:hover {
+  background-color: #A62B1F;
+}
+
+.adminBtn {
+  background-color: #f4f4f4;
+  color: #333;
+  font-weight: bold;
+  width: 120px;
+  padding: 10px 10px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: inline-flex;       
+  justify-content: center;    
+  align-items: center; 
+}
+
+.adminBtn:hover {
+    background-color: #dcdcdc;
+    text-decoration: none;
+}
+
+
+
 
 .ripple-overlay {
   position: fixed;
@@ -80,7 +160,7 @@
 }
 
 .confirm-booking:hover {
-  filter: brightness(1.2);
+  background-color: #003e3e;
 }
 
 .cancel-booking {
@@ -97,22 +177,62 @@
 }
 
 .cancel-booking:hover {
+  background-color: #6c757d;
   filter: brightness(1.2);
+}
+
+
+
+
+
+
+/*.modal {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgb(0, 0, 0);
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+#scheduleRowsContainer {
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+  margin-top: 6px;
+}
+
+.schedule-row .input-field {
+  padding: 8px;
+  font-size: 0.9rem;
+}
+
+.remove-slot-btn:hover {
+  background-color: #015c5d !important;
 }
 
 .field-label {
   color: black;
-}
+}*/
 
-.dashboard-btn {
-  width: 100%;
-  background-color: #015c5d;
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 10px 20px;
-  margin-top: 10px;
-  cursor: pointer;
-  font-size: 16px;
-}
 
+@media (max-width: 768px) {
+  /*.main-content {
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 24px;
+    margin-bottom: 30px;
+  }
+
+  .button,
+  .adminBtn {
+    width: 100%;
+    padding: 10px;
+  }*/
+}

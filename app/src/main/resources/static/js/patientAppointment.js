@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", initializePage);
 
 async function initializePage() {
   try {
+    showLoading("Loading Patient Appointment...", "patientTableBody");
     if (!token) throw new Error("No token found");
 
     const patient = await getPatientData(token);
@@ -31,7 +32,6 @@ async function initializePage() {
 
 function renderAppointments(appointments) {
   tableBody.innerHTML = "";
-
   const actionTh = document.querySelector("#patientTable thead tr th:last-child");
   if (actionTh) {
     actionTh.style.display = "table-cell";

@@ -1,4 +1,96 @@
 /* This is the style sheet for the updateAppointment.html */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body,
+html {
+  height: 100%;
+  font-family: 'Roboto', sans-serif;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #003e3e;
+}
+
+.main-content {
+  flex-grow: 1;
+  padding: 20px 40px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background-image: url('../images/defineRole/index.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+button {
+  background-color: #015c5d;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  width: 200px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #003e3e;
+}
+
+.close-btn {
+  background-color: #A62B1F;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  width: 200px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.close-btn:hover {
+  background-color: #A62B1F;
+}
+
+.adminBtn {
+  background-color: #f4f4f4;
+  color: #333;
+  font-weight: bold;
+  width: 120px;
+  padding: 10px 10px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  display: inline-flex;       
+  justify-content: center;    
+  align-items: center; 
+}
+
+.adminBtn:hover {
+    background-color: #dcdcdc;
+    text-decoration: none;
+}
+
+
+
+
+
 .form-container {
     max-width: 600px;
     background: #ffffffc8;
@@ -52,12 +144,12 @@
     background-color: #bdbcbc80;
   }
   .btn-primary {
-    background-color: #047857;
+    background-color: #015c5d;
     color: #fff;
     padding: 14px;
     width: 100%;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 16px;
     cursor: pointer;
     transition: 0.3s;
@@ -67,7 +159,7 @@
     background-color: #065f46;
   }
 
-  .btn-secondary {
+  /*.btn-secondary {
     background-color: transparent;
     color: #333;
     border: 1px solid #ccc;
@@ -81,7 +173,27 @@
 
   .btn-secondary:hover{
     color: #fff;
-  }
+  }*/
+
+
+  .btn-secondary {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  width: 100%;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 8px;
+  margin-bottom: 60px;
+}
+
+.btn-secondary:hover {
+  background-color: #6c757d;
+  filter: brightness(1.2);
+}
+
 
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(30px); }

@@ -52,32 +52,129 @@
 * On hover, darken the background to deep teal (`#003e3e`) for visual feedback.
  */
 
- * { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
- body, html { height: 100%; font-family: 'Roboto', sans-serif; }
+body,
+html {
+  height: 100%;
+  font-family: 'Roboto', sans-serif;
+}
 
- .wrapper { display: flex; flex-direction: column; min-height: 100vh; }
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
 
- h2 { font-size: 48px; margin-bottom: 50px; color: #003e3e; font-weight: bold; font-family: 'Alegreya', 'Roboto', sans-serif; }
+h2 {
+  font-size: 48px;
+  margin-bottom: 50px;
+  color: #003e3e;
+  font-weight: bold;
+  font-family: 'Alegreya', 'Roboto', sans-serif;
+}
 
- button { background-color: #015c5d; color: white; border: none; border-radius: 12px; padding: 10px 20px; width: 200px; margin-top: 10px; cursor: pointer; font-size: 16px; }
+.main-content {
+  flex-grow: 1;
+  padding: 20px 40px 40px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  background-image: url('../images/defineRole/index.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
 
- .main-content { flex-grow: 1; padding: 40px; display: flex; justify-content: center; align-items: center; flex-direction: column; text-align: center;  background-size: cover; background-position: center; background-repeat: no-repeat; background-attachment: fixed; }
+button {
+  background-color: #015c5d;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  width: 200px;
+  cursor: pointer;
+  font-size: 16px;
+}
 
-  .close-btn { background-color: #A62B1F; color: white; border: none; border-radius: 12px; padding: 10px 20px; width: 200px; margin-top: 10px; cursor: pointer; font-size: 16px; }
+button:hover {
+  background-color: #003e3e;
+}
 
-  .close-btn:hover { background-color: #A62B1F; }
+.close-btn {
+  background-color: #A62B1F;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  width: 200px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
 
-  .footer { background-color: #003e3e; color: white; text-align: center; padding: 20px; position: relative; bottom: 0; width: 100%; }
+.close-btn:hover {
+  background-color: #A62B1F;
+}
 
-  .header { background-color: #003e3e; color: white; padding: 20px; text-align: center; }
 
-  .dashboard-btn { background-color: #015c5d; color: white; border: none; border-radius: 12px; padding: 10px 20px; width: 200px; margin-top: 10px; cursor: pointer; font-size: 16px; }
 
-  .input-field { padding: 10px; margin: 10px 0; width: 100%; border: 1px solid #ccc; border-radius: 4px; }
 
-  .select-dropdown { padding: 10px; margin: 10px 0; width: 100%; border: 1px solid #ccc; border-radius: 4px; }
 
-  .checkbox-group { display: flex; flex-direction: column; margin: 10px 0; }
-  
+.footer {
+  background-color: #003e3e;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
 
+.header {
+  background-color: #003e3e;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.dashboard-btn {
+  background-color: #015c5d;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  width: 200px;
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.input-field {
+  padding: 10px;
+  margin: 10px 0;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.select-dropdown {
+  padding: 10px;
+  margin: 10px 0;
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  margin: 10px 0;
+}
